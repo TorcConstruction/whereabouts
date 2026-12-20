@@ -110,7 +110,7 @@ function html(body: string, status = 200, extraHeaders?: Record<string, string>)
       "Cache-Control": "no-store",
       "X-Frame-Options": "DENY",
       "X-Content-Type-Options": "nosniff",
-      "Referrer-Policy": "no-referrer",
+      "Referrer-Policy": "same-origin",
       ...extraHeaders,
     },
   });
@@ -138,7 +138,7 @@ function sessionCookieHeader(token: string, url: URL, maxAge = 60 * 60 * 24 * 30
 
 function isSameOrigin(request: Request, url: URL): boolean {
   const origin = request.headers.get("Origin");
-  if (origin) return origin === url.origin;
+  if (origin && origin !== "null") return origin === url.origin;
   const fetchSite = request.headers.get("Sec-Fetch-Site");
   if (fetchSite) return fetchSite === "same-origin" || fetchSite === "none";
   return true;
